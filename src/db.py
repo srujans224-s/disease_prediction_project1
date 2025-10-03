@@ -77,6 +77,7 @@ def fetch_notes(limit: Optional[int] = None) -> List[Tuple[int, str, str]]:
 def save_prediction(note_id: int, predicted_label: str, proba: Optional[dict] = None):
     create_tables_if_needed()
     with get_conn() as conn:
+        
         cur = conn.cursor()
         if DB_BACKEND == "mysql":
             sql = "INSERT INTO predictions (note_id, predicted_label, proba) VALUES (%s, %s, %s)"
